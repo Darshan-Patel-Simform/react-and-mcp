@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+mcp-server/bin
+mcp-server/obj
+.env
+.env.local
+*.log

@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --page: #f6f7f9;
+  --ink: #191919;
+  --muted: #5f6368;
+  --line: #e2e4e8;
+  --brand: #2370cd;
+  --series-1: #257de0;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #191919;
+  --page: #101010;
+  --ink: #efefef;
+  --muted: #a3a3a3;
+  --line: #333333;
+  --brand: #2370cd;
+  --series-1: #338ced;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+}
+
+@layer base {
+  body { @apply bg-page text-ink antialiased; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+}
